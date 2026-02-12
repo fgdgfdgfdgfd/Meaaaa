@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MyMessenger</string>
+    <string name="login">Вход</string>
+    <string name="register">Регистрация</string>
+    <string name="username">Имя пользователя</string>
+    <string name="password">Пароль</string>
+    <string name="enter_message">Введите сообщение...</string>
+    <string name="send">Отправить</string>
+    <string name="add_friend">Добавить друга</string>
+    <string name="chats">Чаты</string>
+    <string name="settings">Настройки</string>
+    <string name="logout">Выход</string>
+</resources>
+

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>План разработки Android-версии MyMessenger</title>
+    <link rel="stylesheet" href="../landing.css">
+    <style>
+        main {
+            max-width: 900px;
+            padding-top: 32px;
+        }
+        h1 {
+            font-size: 2.4rem;
+            margin-bottom: 12px;
+        }
+        h2 {
+            margin-top: 32px;
+            font-size: 1.6rem;
+        }
+        ul {
+            margin-left: 20px;
+            color: #cbd5f5;
+            line-height: 1.6;
+        }
+        .tag {
+            display: inline-flex;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(16,185,129,0.2);
+            color: #34d399;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+        a.back {
+            display: inline-flex;
+            margin-bottom: 24px;
+            color: #38bdf8;
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <a class="back" href="../">← Назад</a>
+        <div class="tag">Android</div>
+        <h1>План разработки Android-версии</h1>
+        <p>Цель — выпустить защищённый APK, совместимый с существующим backend и веб-клиентом.</p>
+    </header>
+    <main>
+        <section class="section">
+            <h2>1. Архитектура и стек</h2>
+            <ul>
+                <li>Выбор: Kotlin + Jetpack Compose, единая codebase без сторонних рекламных SDK.</li>
+                <li>Модульная структура: `core-network`, `core-storage`, `feature-auth`, `feature-chat`, `feature-call`.</li>
+                <li>Использовать WebSocket (OkHttp) для realtime, REST (Retrofit) для служебных запросов.</li>
+                <li>DI: Hilt, логирование через Timber.</li>
+            </ul>
+        </section>
+        <section class="section">
+            <h2>2. UI/UX</h2>
+            <ul>
+                <li>Экран приветствия + онбординг (при первом запуске).</li>
+                <li>Авторизация/регистрация с валидацией и сохранением токена (EncryptedSharedPreferences).</li>
+                <li>Главный экран: список чатов, поиск, состояние онлайн/оффлайн.</li>
+                <li>Экран диалога: сообщения, вложения, прогресс и статус доставки, реакции.</li>
+                <li>Профиль пользователя, настройки уведомлений, тема (светлая/тёмная).</li>
+            </ul>
+        </section>
+        <section class="section">
+            <h2>3. Сеть и синхронизация</h2>
+            <ul>
+                <li>Аутентификация через токены, refresh-поток и автообновление.</li>
+                <li>Шифрование транспорта (TLS), верификация сертификата.</li>
+                <li>WebSocket для входящих сообщений, фоновые worker'ы для повторных отправок.</li>
+                <li>Push-уведомления Firebase (FCM) без аналитики.</li>
+            </ul>
+        </section>
+        <section class="section">
+            <h2>4. Хранение и офлайн</h2>
+            <ul>
+                <li>Room Database для чатов, сообщений, вложений.</li>
+                <li>Менеджер очереди отправки: статусы draft → sending → sent → failed.</li>
+                <li>Кеширование медиа с учётом ограничений памяти.</li>
+            </ul>
+        </section>
+        <section class="section">
+            <h2>5. Вызовы и медиа</h2>
+            <ul>
+                <li>WebRTC на базе библиотеки Google WebRTC (без сторонних сервисов).</li>
+                <li>Разрешения (камера, микрофон) с явным UX.</li>
+                <li>Тестирование качества связи и fallback на аудио.</li>
+            </ul>
+        </section>
+        <section class="section">
+            <h2>6. CI/CD</h2>
+            <ul>
+                <li>Gradle + AGP 8.x, сборка release/debug, подпись keystore.</li>
+                <li>GitHub Actions / GitLab CI: linters (ktlint, detekt), unit-тесты, UI-тесты (Espresso).</li>
+                <li>Автогенерация changelog, публикация APK на страницу загрузки и в закрытый трек Google Play.</li>
+            </ul>
+        </section>
+        <section class="section">
+            <h2>7. Контроль качества</h2>
+            <ul>
+                <li>Unit-тесты: ViewModel, репозитории.</li>
+                <li>Интеграционные: эмуляция backend через MockWebServer.</li>
+                <li>UI-тесты: авторизация, чат, уведомления.</li>
+                <li>Security review: хранение токенов, защита от MITM, шифрование вложений.</li>
+            </ul>
+        </section>
+        <section class="section">
+            <h2>8. Таймлайн</h2>
+            <ul>
+                <li>Недели 1–2: архитектура, прототип авторизации.</li>
+                <li>Недели 3–4: список чатов, отправка/приём сообщений.</li>
+                <li>Недели 5–6: медиа, уведомления, офлайн.</li>
+                <li>Недели 7–8: звонки, тестирование, релиз candidate.</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        Обновлено: ноябрь 2025.
+    </footer>
+</body>
+</html>
+

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyMessenger Web</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Экран входа -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="login-logo">
+                <div class="logo-icon">💬</div>
+                <h1>MyMessenger</h1>
+                <p>Веб-версия мессенджера</p>
+            </div>
+            
+            <div class="login-form">
+                <div class="input-group">
+                    <input type="text" id="loginUsername" placeholder="Имя пользователя" autocomplete="username">
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" id="loginPassword" placeholder="Пароль" autocomplete="current-password">
+                </div>
+                
+                <button class="btn btn-primary" onclick="login()">Войти</button>
+                <button class="btn btn-secondary" onclick="showRegister()">Регистрация</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Экран регистрации -->
+    <div id="registerScreen" class="screen">
+        <div class="login-container">
+            <div class="login-logo">
+                <div class="logo-icon">✨</div>
+                <h1>Регистрация</h1>
+                <p>Создайте новый аккаунт</p>
+            </div>
+            
+            <div class="login-form">
+                <div class="input-group">
+                    <input type="text" id="registerUsername" placeholder="Имя пользователя" autocomplete="username">
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" id="registerPassword" placeholder="Пароль" autocomplete="new-password">
+                </div>
+                
+                <button class="btn btn-primary" onclick="register()">Зарегистрироваться</button>
+                <button class="btn btn-secondary" onclick="showLogin()">Назад к входу</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Главный экран -->
+    <div id="mainScreen" class="screen">
+        <div class="messenger-container">
+            <!-- Левая панель - список чатов -->
+            <div class="sidebar">
+                <!-- Заголовок -->
+                <div class="sidebar-header">
+                    <div class="user-info">
+                        <div class="avatar" id="userAvatar">
+                            <span id="userAvatarText">U</span>
+                        </div>
+                        <div class="user-details">
+                            <div class="username" id="currentUsername">User</div>
+                            <div class="status online">В сети</div>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <button class="icon-btn" onclick="showSettings()" title="Настройки">⚙️</button>
+                        <button class="icon-btn" onclick="logout()" title="Выход">🚪</button>
+                    </div>
+                </div>
+
+                <!-- Поиск -->
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="🔍 Поиск чатов..." oninput="searchChats()">
+                </div>
+
+                <!-- Кнопки действий -->
+                <div class="sidebar-actions">
+                    <button class="action-btn" onclick="showAddFriendDialog()">
+                        <span class="icon">👥</span>
+                        <span>Добавить друга</span>
+                    </button>
+                    <button class="action-btn" onclick="showCreateBotDialog()">
+                        <span class="icon">🤖</span>
+                        <span>Создать бота</span>
+                    </button>
+                </div>
+
+                <!-- Список чатов -->
+                <div class="chats-list" id="chatsList">
+                    <!-- Чаты добавляются динамически -->
+                </div>
+            </div>
+
+            <!-- Центральная панель - чат -->
+            <div class="chat-area">
+                <!-- Пустой экран -->
+                <div id="emptyChat" class="empty-chat">
+                    <div class="empty-icon">💬</div>
+                    <h2>Выберите чат</h2>
+                    <p>Чтобы начать общение</p>
+                </div>
+
+                <!-- Активный чат -->
+                <div id="activeChat" class="active-chat" style="display: none;">
+                    <!-- Заголовок чата -->
+                    <div class="chat-header">
+                        <div class="chat-info">
+                            <div class="avatar">
+                                <span id="chatAvatarText">F</span>
+                            </div>
+                            <div class="chat-details">
+                                <div class="chat-name" id="chatName">Friend</div>
+                                <div class="chat-status" id="chatStatus">был(а) недавно</div>
+                            </div>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="icon-btn" onclick="startCall()" title="Звонок">📞</button>
+                            <button class="icon-btn" onclick="startVideoCall()" title="Видео звонок">📹</button>
+                            <button class="icon-btn" onclick="toggleChatInfo()" title="Информация">ℹ️</button>
+                        </div>
+                    </div>
+
+                    <!-- Сообщения -->
+                    <div class="messages-container" id="messagesContainer">
+                        <!-- Сообщения добавляются динамически -->
+                    </div>
+
+                    <!-- Поле ввода -->
+                    <div class="message-input-container">
+                        <button class="icon-btn" onclick="attachFile()" title="Прикрепить файл">📎</button>
+                        <input type="file" id="fileInput" style="display: none;" onchange="handleFileSelect(event)">
+                        
+                        <div class="message-input-wrapper">
+                            <textarea 
+                                id="messageInput" 
+                                placeholder="Введите сообщение..." 
+                                rows="1"
+                                onkeydown="handleMessageKeydown(event)"
+                                oninput="autoResizeTextarea(this)"></textarea>
+                        </div>
+                        
+                        <button class="send-btn" onclick="sendMessage()">
+                            <span class="icon">✈️</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая панель - информация (опционально) -->
+            <div class="info-panel" id="infoPanel" style="display: none;">
+                <div class="info-header">
+                    <h3>Информация</h3>
+                    <button class="icon-btn" onclick="toggleChatInfo()">✖️</button>
+                </div>
+                <div class="info-content">
+                    <div class="info-avatar">
+                        <div class="avatar large">
+                            <span id="infoChatAvatar">F</span>
+                        </div>
+                        <h2 id="infoChatName">Friend</h2>
+                        <p id="infoChatStatus">был(а) недавно</p>
+                    </div>
+                    
+                    <div class="info-section">
+                        <h4>Действия</h4>
+                        <button class="info-action-btn">🔔 Отключить уведомления</button>
+                        <button class="info-action-btn">🎨 Сменить фон чата</button>
+                        <button class="info-action-btn">🗑️ Очистить историю</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно звонка -->
+    <div id="callModal" class="modal">
+        <div class="modal-content call-modal">
+            <div class="call-header">
+                <h3 id="callTitle">Звонок...</h3>
+                <button class="close-btn" onclick="endCall()">✖️</button>
+            </div>
+            
+            <div class="call-body">
+                <!-- Аватар (показывается когда нет видео) -->
+                <div class="call-avatar" id="callAvatarContainer">
+                    <div class="avatar xlarge pulse">
+                        <span id="callUserAvatar">F</span>
+                    </div>
+                    <h2 id="callUserName">Friend</h2>
+                    <p id="callStatus">Ожидание ответа...</p>
+                </div>
+
+                <!-- Видео контейнер -->
+                <div id="videoContainer" class="video-container" style="display: none;">
+                    <!-- Удаленное видео (большое) -->
+                    <canvas id="remoteCanvas" class="remote-video"></canvas>
+                    <div class="remote-video-placeholder">
+                        <span>Ожидание видео...</span>
+                    </div>
+                    
+                    <!-- Локальное видео (маленькое, в углу) -->
+                    <canvas id="localCanvas" class="local-video"></canvas>
+                    
+                    <!-- Скрытые video элементы для захвата -->
+                    <video id="localVideoElement" autoplay muted style="display: none;"></video>
+                </div>
+            </div>
+            
+            <div class="call-controls">
+                <button class="call-btn" id="micBtn" onclick="toggleMic()" title="Микрофон">
+                    <span class="icon">🎤</span>
+                </button>
+                <button class="call-btn" id="camBtn" onclick="toggleCamera()" title="Камера" style="display: none;">
+                    <span class="icon">📹</span>
+                </button>
+                <button class="call-btn" id="screenBtn" onclick="toggleScreen()" title="Демонстрация экрана" style="display: none;">
+                    <span class="icon">🖥️</span>
+                </button>
+                <button class="call-btn end-call-btn" onclick="endCall()">
+                    <span class="icon">📞</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно добавления друга -->
+    <div id="addFriendModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Добавить друга</h3>
+                <button class="close-btn" onclick="closeModal('addFriendModal')">✖️</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <input type="text" id="friendUsername" placeholder="Имя пользователя">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('addFriendModal')">Отмена</button>
+                <button class="btn btn-primary" onclick="addFriend()">Добавить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно создания бота -->
+    <div id="createBotModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>Создать бота</h3>
+                <button class="close-btn" onclick="closeModal('createBotModal')">✖️</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>Имя бота:</label>
+                    <input type="text" id="botName" placeholder="my_bot">
+                </div>
+                <div class="input-group">
+                    <label>Код бота (Python):</label>
+                    <textarea id="botCode" rows="15" class="code-editor">def on_message(user, message):
+    if message.startswith('/start'):
+        return f'Привет, {user}! Я бот.'
+    
+    elif message.startswith('/help'):
+        return 'Команды:\n/start - начать\n/help - помощь'
+    
+    else:
+        return f'Эхо: {message}'</textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('createBotModal')">Отмена</button>
+                <button class="btn btn-primary" onclick="createBot()">Создать</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notifications" class="notifications"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyMessenger – выбрать платформу</title>
+    <style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: #e2e8f0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.hero {
+    padding: 64px 24px 48px;
+    text-align: center;
+    background: radial-gradient(circle at top, #1d4ed8, #0f172a 70%);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 16px;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: #cbd5f5;
+    max-width: 640px;
+    margin: 0 auto 32px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+}
+
+.btn {
+    padding: 14px 28px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-weight: 600;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: #38bdf8;
+    color: #0f172a;
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.3);
+}
+
+.btn-outline {
+    border-color: rgba(226, 232, 240, 0.4);
+    color: #e2e8f0;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+main {
+    flex: 1;
+    padding: 48px 24px 64px;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.section {
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 30px 50px rgba(15, 23, 42, 0.45);
+}
+
+.section h2 {
+    font-size: 2rem;
+    margin-bottom: 16px;
+}
+
+.section p {
+    color: #cbd5f5;
+    margin-bottom: 24px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    color: #bae6fd;
+}
+
+.steps {
+    list-style: decimal;
+    margin-left: 18px;
+    color: #cbd5f5;
+    line-height: 1.5;
+}
+
+.file-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.file-link {
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    font-size: 0.95rem;
+}
+
+.checks {
+    background: rgba(30, 41, 59, 0.8);
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 12px;
+    border: 1px solid rgba(248, 250, 252, 0.1);
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 0.9rem;
+    color: #f8fafc;
+}
+
+.android-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(37, 99, 235, 0.15));
+    border-color: rgba(16, 185, 129, 0.4);
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+    font-size: 0.85rem;
+}
+
+footer {
+    text-align: center;
+    padding: 24px;
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    .section {
+        padding: 24px;
+    }
+    
+    .file-link {
+        font-size: 0.85rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <p class="badge">Без рекламы и ИИ</p>
+        <h1>MyMessenger</h1>
+        <p>Выберите, как удобно общаться: установите приложение для Windows, macOS и Linux, скачайте APK для Android или откройте легкую веб‑версию без установки.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="web/web/">Открыть веб-версию</a>
+            <a class="btn btn-outline" href="#downloads">Скачать приложение</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="downloads" class="section">
+            <h2>ПК-версия (Windows / macOS / Linux)</h2>
+            <p>Соберите клиент локально. Все версии используют одинаковый набор файлов и подключаются к тому же серверу.</p>
+            <div class="grid">
+                <article class="card">
+                    <h3>Шаги установки</h3>
+                    <ol class="steps">
+                        <li>Установите Python 3.10+ и pip.</li>
+                        <li>Скачайте файлы ниже в одну папку.</li>
+                        <li>Выполните <code>pip install -r requirements.txt</code>.</li>
+                        <li>Запустите <code>python gui.py</code>.</li>
+                    </ol>
+                </article>
+                <article class="card">
+                    <h3>Скачать файлы</h3>
+                    <div class="file-links">
+                        <a class="file-link" href="../client/gui.py" download>gui.py (интерфейс)</a>
+                        <a class="file-link" href="../client/client.py" download>client.py (ядро клиента)</a>
+                        <a class="file-link" href="../requirements.txt" download>requirements.txt (зависимости)</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <h3>Проверка целостности</h3>
+                    <p>После загрузки убедитесь, что файлы не повреждены.</p>
+                    <div class="checks">
+                        certutil -hashfile gui.py SHA256<br>
+                        shasum -a 256 gui.py
+                    </div>
+                    <p>Сравните хэши с опубликованными на релизной странице.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section android-card">
+            <div class="badge">Android APK</div>
+            <h2>Мобильная версия</h2>
+            <p>Скачайте и установите APK, чтобы пользоваться MyMessenger без ПК.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="downloads/mymessenger-latest.apk">Скачать APK</a>
+                <a class="btn btn-outline" href="docs/android-plan.html">План развития</a>
+            </div>
+            <p>APK подписывается вашим ключом. Перед установкой включите «Неизвестные источники», затем убедитесь в подписи и версии.</p>
+        </section>
+
+        <section class="section">
+            <h2>Что дальше</h2>
+            <p>Мы поддерживаем единый backend для всех платформ: веб, ПК и Android. Следите за анонсами, чтобы вовремя обновлять клиентов и сервер. Если хотите протестировать новые функции раньше всех, присоединяйтесь к закрытому тестированию.</p>
+            <p><strong>Мы открыть!</strong> Проект был открыт 1 дня назад, но не сейчас. Мы работаем над стабильностью и функциональностью.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© MyMessenger, 2025. Сообщества без рекламы.</p>
+        <p style="margin-top: 12px; font-size: 0.85rem; color: #94a3b8;">
+            Разработано by <strong>Никита</strong><br>
+            <span style="color: #f87171;">⚠️ Внимание: Макс небезопасный. РФ блокирует Telegram, WhatsApp, Discord. Мы делаем русский вариант - всё в одном приложении. MyMessenger - стабильный и безопасный мессенджер.</span>
+        </p>
+    </footer>
+</body>
+</html>
+
